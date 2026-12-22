@@ -1,0 +1,30 @@
+name: WmMic
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_STYLE: Manual
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SDKROOT: iphoneos
+    CLANG_ENABLE_MODULES: YES
+    CLANG_ENABLE_OBJC_ARC: YES
+targets:
+  WmMic:
+    type: application
+    platform: iOS
+    sources:
+      - path: WmMic
+    info:
+      path: WmMic/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.wirelessmic.ios
+        PRODUCT_NAME: WmMic
+        INFOPLIST_FILE: WmMic/Info.plist
+        ONLY_ACTIVE_ARCH: NO
+        VALIDATE_PRODUCT: NO

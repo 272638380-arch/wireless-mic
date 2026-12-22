@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>无线麦克风</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🎤</div>
+    <h1>无线麦克风</h1>
+    <p class="sub">连接电视 · 手机就是话筒</p>
+  </header>
+
+  <div id="statusBar" class="status disconnected">
+    <span class="dot"></span><span id="statusText">未连接</span>
+  </div>
+
+  <div class="meter-wrap">
+    <div class="meter"><div id="meterFill"></div></div>
+    <div class="meter-label"><span>话筒电平</span><span id="volText">0%</span></div>
+  </div>
+
+  <div class="gain-card">
+    <div class="gain-head">
+      <span>麦克风增益 / 音量增强</span>
+      <strong id="gainText">3.0×</strong>
+    </div>
+    <input id="gainRange" type="range" min="1" max="8" step="0.5" value="3">
+    <div class="gain-presets">
+      <button type="button" data-gain="1">原声 1×</button>
+      <button type="button" data-gain="3">标准 3×</button>
+      <button type="button" data-gain="5">增强 5×</button>
+      <button type="button" data-gain="8">最大 8×</button>
+    </div>
+    <div class="gain-note">声音小就往右调；如破音请调低。已启用软限幅，防止削波失真。</div>
+  </div>
+
+  <button id="talkBtn" class="talk">
+    <span class="mic">🎤</span>
+    <span id="talkText">点击 开始唱歌</span>
+  </button>
+
+  <div class="hint" id="hint">点下方按钮开始，允许麦克风权限后即可唱歌（再点一下停止）</div>
+
+  <details class="help">
+    <summary>iPhone 首次使用？点这里看证书安装步骤</summary>
+    <ol>
+      <li>用 Safari 打开本页（需先点下面"下载证书"）</li>
+      <li>安装描述文件：设置 → 通用 → VPN与设备管理 → 点开证书 → 安装</li>
+      <li>开启信任：设置 → 通用 → 关于本机 → 证书信任设置 → 打开"完全信任"</li>
+      <li>回到本页，刷新，再按麦克风按钮</li>
+    </ol>
+    <a class="certlink" href="/rootCA.pem" download>下载证书 rootCA.pem</a>
+  </details>
+
+  <div class="tip">提示：唱歌时手机尽量靠近声源，电视音量调到合适大小</div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

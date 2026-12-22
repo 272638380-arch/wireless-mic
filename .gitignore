@@ -1,0 +1,9 @@
+.gradle/
+build/
+app/build/
+ios-app/build/
+ios-app/WmMic.xcodeproj/
+*.apk
+*.ipa
+work/
+qr_test.png
