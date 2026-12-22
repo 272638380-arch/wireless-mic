@@ -5,6 +5,7 @@
 #import <sys/socket.h>
 #import <unistd.h>
 #include <math.h>
+#include <string.h>
 
 static const int kSampleRate = 48000;
 static const int kMaxFrames = 1024;
@@ -113,7 +114,7 @@ static OSStatus inputCallback(void *inRefCon,
     AudioComponent comp = AudioComponentFindNext(NULL, &desc);
     if (!comp) { [self cleanup]; self.status = @"找不到音频输入组件"; return NO; }
 
-    err = AudioComponentInstanceNew(comp, &_audioUnit);
+    OSStatus err = AudioComponentInstanceNew(comp, &_audioUnit);
     if (err != noErr) { [self cleanup]; self.status = @"音频组件创建失败"; return NO; }
 
     UInt32 one = 1, zero = 0;
